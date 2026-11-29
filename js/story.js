@@ -720,7 +720,7 @@ function openWishes(T){
       T.orns.forEach((o, i) => { const p = treePt(T, ORN_AT[i][0], ORN_AT[i][1] + .07); if (p){ const d = Math.hypot(p.x - x, p.y - y); if (d < bd){ bd = d; best = i; } } });
       if (best >= 0) show(best);
       if (!done) anyTap = pickNear;
-      cue(() => { const p = treePt(T, .5, .55); return p ? { x: p.x, y: p.y, r: 30 } : null; }, ST.opened.size ? "Tap another one" : "Tap an ornament", { delay: 3500 });
+      cue(() => { const p = treePt(T, .5, .33); return p ? { x: p.x, y: p.y, r: 30 } : null; }, ST.opened.size ? "Tap another one" : "Tap an ornament", { delay: 3500, place: "above" });
     };
     anyTap = pickNear;
     cue(() => { const p = treePt(T, ORN_AT[4][0], ORN_AT[4][1] + .08); return p ? { x: p.x, y: p.y, r: 30 } : null; }, "Tap an ornament", { ring: true });
